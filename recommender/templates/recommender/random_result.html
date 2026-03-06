@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Movie Pick</title>
+    <link rel="stylesheet" href="{% static 'recommender/style.css' %}">
+</head>
+<body>
+    <div class="page">
+        <div class="card">
+            <div class="eyebrow">Random Banger Activated</div>
+            <h1>Your random pick: <span class="highlight">{{ movie_data.title }}</span></h1>
+
+            <div class="poster-wrap">
+                {% if movie_data.poster %}
+                    <img class="movie-poster" src="{% static movie_data.poster %}" alt="{{ movie_data.title }} poster">
+                {% endif %}
+            </div>
+
+            <div class="result-box">
+                <p class="result-text"><strong>Why this one?</strong> {{ movie_data.reason }}</p>
+                <p class="result-text"><strong>About it:</strong> {{ movie_data.description }}</p>
+            </div>
+
+            <a class="back-link" href="/">← Back to the main page</a>
+        </div>
+    </div>
+</body>
+</html>

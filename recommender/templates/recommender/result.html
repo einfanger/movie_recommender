@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Movie Pick</title>
+    <link rel="stylesheet" href="{% static 'recommender/style.css' %}">
+</head>
+<body>
+    <div class="page">
+        <div class="card">
+            <div class="eyebrow">Tonight's Pick</div>
+            <h1>Your recommendation: <span class="highlight">{{ movie_data.title }}</span></h1>
+
+            <div class="poster-wrap">
+                {% if movie_data.poster %}
+                    <img class="movie-poster" src="{% static movie_data.poster %}" alt="{{ movie_data.title }} poster">
+                {% endif %}
+            </div>
+
+            <div class="result-box">
+                <p class="result-text">
+                    Based on your favorite movie <span class="highlight">{{ movie }}</span>,
+                    your genre choice <span class="highlight">{{ genre }}</span>,
+                    and your mood <span class="highlight">{{ mood }}</span>,
+                    here’s your pick for tonight.
+                </p>
+
+                <p class="result-text"><strong>Why this one?</strong> {{ movie_data.reason }}</p>
+                <p class="result-text"><strong>About it:</strong> {{ movie_data.description }}</p>
+            </div>
+
+            <a class="back-link" href="/">← Go back and run it again</a>
+        </div>
+    </div>
+</body>
+</html>
